@@ -9,3 +9,6 @@
 
 # Legacy init file (now using .emacs.d/init.el)
 .emacs
+
+# Vim runtime state (swap/undo/backup), created by .vimrc
+.vim/state/

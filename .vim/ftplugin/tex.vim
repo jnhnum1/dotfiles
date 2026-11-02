@@ -3,16 +3,16 @@ function! LatexCompile()
     if len(l:match) > 0
         execute "!pdflatex " . l:match[1]
     else
-        execute "!pdflatex " . 
+        execute "!pdflatex " . shellescape(expand('%'))
     endif
 endfunction
 
 nnoremap <buffer> <F5> :call LatexCompile()<cr>
 
-function LatexFoldLevel(lnum)
+function! LatexFoldLevel(lnum)
     if match(getline(a:lnum), '\\chapter') >= 0
         return ">1"
-    if match(getline(a:lnum), '\\section') >= 0
+    elseif match(getline(a:lnum), '\\section') >= 0
         return ">2"
     elseif match(getline(a:lnum), '\\subsection') >= 0
         return ">3"
@@ -26,6 +26,7 @@ function LatexFoldLevel(lnum)
         return "s1"
     else
         return "="
+    endif
 endfunction
 
 setlocal foldmethod=expr
