@@ -2,6 +2,11 @@
 (message "* loading init.el")
 (select-frame-set-input-focus (selected-frame))
 
+;; Custom file: set before anything (e.g. package installs) can write
+;; custom-set-variables into this file
+(setq custom-file "~/.emacs.d/emacs-custom.el")
+(load custom-file)
+
 ;; Package setup
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 
@@ -102,10 +107,5 @@
     (setq TeX-view-program-selection '((output-pdf "Skim")))
     (setq TeX-view-program-list
           '(("Skim" "/Applications/Skim.app/Contents/SharedSupport/displayline %n %o %b"))))))
-
-;;; --- Custom file ---
-
-(setq custom-file "~/.emacs.d/emacs-custom.el")
-(load custom-file)
 
 ;;; init.el ends here

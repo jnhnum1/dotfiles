@@ -6,7 +6,7 @@
  ;; If there is more than one, they won't work right.
  '(fill-column 80)
  '(inhibit-startup-screen t)
- '(package-selected-packages nil)
+ '(package-selected-packages '(auctex claude-code eat inheritenv org-roam))
  '(package-vc-selected-packages
    '((claude-code :url "https://github.com/stevemolitor/claude-code.el"))))
 (custom-set-faces
