@@ -1,3 +1,6 @@
 [submodule ".vim/pack/plugins/start/lsp"]
 	path = .vim/pack/plugins/start/lsp
 	url = https://github.com/yegappan/lsp
+[submodule ".config/nvim/pack/plugins/start/critic.nvim"]
+	path = .config/nvim/pack/plugins/start/critic.nvim
+	url = https://github.com/AlexBurdu/critic.nvim

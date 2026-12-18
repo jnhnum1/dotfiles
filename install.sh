@@ -10,7 +10,7 @@ stamp=$(date +%Y%m%d%H%M%S)
 git -C "$repo" submodule update --init --recursive
 
 link() {
-  src="$repo/$1" dst="$HOME/$1"
+  src="$repo/$1" dst="${2:-$HOME/$1}"
   if [ "$(readlink "$dst" 2>/dev/null)" = "$src" ]; then
     echo "ok      $dst"
     return
@@ -29,6 +29,10 @@ if [ ! -L "$HOME/.vim" ] && [ -d "$HOME/.vim/state" ] && [ ! -e "$repo/.vim/stat
   mv "$HOME/.vim/state" "$repo/.vim/state"
 fi
 link .vim
+
+config_home=${XDG_CONFIG_HOME:-$HOME/.config}
+mkdir -p "$config_home"
+link .config/nvim "$config_home/nvim"
 
 # Emacs: link only the config files; elpa/ and other runtime state stay local
 mkdir -p "$HOME/.emacs.d"
